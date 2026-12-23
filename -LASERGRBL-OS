@@ -1,0 +1,16 @@
+# .github/workflows/build.yml
+name: Build LASERGRBL OS
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y \
+          build-essential wget cpio unzip rsync bc file \
+          libncurses-dev genisoimage isolinux syslinux-common
+      - run: chmod +x build.sh mkinstaller.sh && ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LASERGRBL-OS-installer
+          path: LASERGRBL-OS-installer.iso
